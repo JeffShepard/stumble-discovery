@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stumble Discovery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .stumble-btn {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stumble-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stumble-btn:active {
+            transform: translateY(0);
+        }
+
+        .stats {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .stumble-btn:focus {
+            outline: none;
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stumble Discovery</h1>
+        <p class="tagline">Discover the internet's hidden gems. Click the button to explore a random interesting website.</p>
+        <button class="stumble-btn" onclick="stumble()">Stumble!</button>
+        <p class="stats">Exploring <span id="site-count">20</span> curated websites</p>
+    </div>
+    <p class="footer">Press Enter or Space to stumble</p>
+
+    <script>
+        const websites = [
+            // Interactive & Fun
+            { url: 'https://neal.fun/', name: 'Neal.fun - Interactive experiences' },
+            { url: 'https://www.window-swap.com/', name: 'Window Swap - Views from windows around the world' },
+            { url: 'https://radio.garden/', name: 'Radio Garden - Listen to radio stations globally' },
+            { url: 'https://quickdraw.withgoogle.com/', name: 'Quick, Draw! - AI drawing game' },
+            { url: 'https://experiments.withgoogle.com/', name: 'Google Experiments - Creative coding' },
+            { url: 'https://stellarium-web.org/', name: 'Stellarium - Online planetarium' },
+            { url: 'https://www.geoguessr.com/', name: 'GeoGuessr - Geography guessing game' },
+            { url: 'https://pointerpointer.com/', name: 'Pointer Pointer - Photos pointing at your cursor' },
+
+            // Music & Audio
+            { url: 'https://www.musicmap.info/', name: 'Music Map - The genealogy of music genres' },
+            { url: 'https://everynoise.com/', name: 'Every Noise at Once - Music genre explorer' },
+            { url: 'https://www.noisli.com/', name: 'Noisli - Background sounds' },
+            { url: 'https://musiclab.chromeexperiments.com/', name: 'Chrome Music Lab - Make music' },
+            { url: 'https://www.incredibox.com/', name: 'Incredibox - Create beatbox music' },
+
+            // Live Data & Maps
+            { url: 'https://www.flightradar24.com/', name: 'Flightradar24 - Live flight tracker' },
+            { url: 'https://www.worldometers.info/', name: 'Worldometers - Real-time world statistics' },
+            { url: 'https://www.earthcam.com/', name: 'EarthCam - Live webcams worldwide' },
+            { url: 'https://www.marinetraffic.com/', name: 'Marine Traffic - Live ship tracking' },
+            { url: 'https://www.lightningmaps.org/', name: 'Lightning Maps - Real-time lightning' },
+            { url: 'https://www.ventusky.com/', name: 'Ventusky - Beautiful weather maps' },
+            { url: 'https://zoom.earth/', name: 'Zoom Earth - Live satellite imagery' },
+
+            // Art & Culture
+            { url: 'https://artsandculture.google.com/', name: 'Google Arts & Culture - Explore art worldwide' },
+            { url: 'https://www.smithsonianmag.com/photocontest/', name: 'Smithsonian Photo Contest' },
+            { url: 'https://www.atlasobscura.com/', name: 'Atlas Obscura - Curious places' },
+            { url: 'https://www.artbreeder.com/', name: 'Artbreeder - AI art creation' },
+            { url: 'https://www.booooooom.com/', name: 'Booooooom - Art and photography' },
+            { url: 'https://www.thisiscolossal.com/', name: 'Colossal - Art, design, visual culture' },
+
+            // Learning & Education
+            { url: 'https://www.openculture.com/', name: 'Open Culture - Free educational resources' },
+            { url: 'https://archive.org/', name: 'Internet Archive - Wayback Machine' },
+            { url: 'https://apod.nasa.gov/', name: 'NASA Astronomy Picture of the Day' },
+            { url: 'https://www.instructables.com/', name: 'Instructables - DIY projects' },
+            { url: 'https://www.gutenberg.org/', name: 'Project Gutenberg - Free eBooks' },
+            { url: 'https://www.khanacademy.org/', name: 'Khan Academy - Free courses' },
+            { url: 'https://ocw.mit.edu/', name: 'MIT OpenCourseWare - Free MIT courses' },
+            { url: 'https://www.ted.com/', name: 'TED Talks - Ideas worth spreading' },
+            { url: 'https://www.curiositystream.com/', name: 'Curiosity Stream - Documentaries' },
+
+            // Science & Space
+            { url: 'https://eyes.nasa.gov/', name: 'NASA Eyes - Explore the solar system' },
+            { url: 'https://www.zooniverse.org/', name: 'Zooniverse - Citizen science projects' },
+            { url: 'https://www.wolframalpha.com/', name: 'Wolfram Alpha - Computational knowledge' },
+            { url: 'https://www.chromeexperiments.com/', name: 'Chrome Experiments - Web experiments' },
+
+            // Tools & Utilities
+            { url: 'https://www.futureme.org/', name: 'FutureMe - Send emails to the future' },
+            { url: 'https://www.remove.bg/', name: 'Remove.bg - Remove image backgrounds' },
+            { url: 'https://www.photopea.com/', name: 'Photopea - Free online Photoshop' },
+            { url: 'https://tineye.com/', name: 'TinEye - Reverse image search' },
+            { url: 'https://www.canva.com/', name: 'Canva - Design anything' },
+
+            // Reading & Writing
+            { url: 'https://www.longreads.com/', name: 'Longreads - Best long-form writing' },
+            { url: 'https://www.brainpickings.org/', name: 'Brain Pickings - Culture and creativity' },
+            { url: 'https://www.aeon.co/', name: 'Aeon - Deep thinking essays' },
+            { url: 'https://waitbutwhy.com/', name: 'Wait But Why - Fascinating long reads' },
+            { url: 'https://lithub.com/', name: 'Literary Hub - Books and culture' }
+        ];
+
+        document.getElementById('site-count').textContent = websites.length;
+
+        function stumble() {
+            const randomIndex = Math.floor(Math.random() * websites.length);
+            const site = websites[randomIndex];
+            window.open(site.url, '_blank');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Enter' || e.code === 'Space') {
+                e.preventDefault();
+                stumble();
+            }
+        });
+    </script>
+</body>
+</html>
